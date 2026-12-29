@@ -30,6 +30,13 @@ window.GameConfig = {
     playerArmor: "#4a435d",
     playerTrim: "#e0b363",
     playerEye: "#ff9b4d",
+    shadowCore: "#b06cff",
+    shadowBody: "#4c1d95",
+    shadowEdge: "#d8b4fe",
+    shadowGlow: "rgba(168, 85, 247, 0.55)",
+    shadowTrail: "rgba(147, 51, 234, 0.35)",
+    targetInactive: "#3a3152",
+    targetActive: "#e879f9",
   },
 
   PLAYER: {
@@ -37,5 +44,21 @@ window.GameConfig = {
     maxSpeed: 290,
     acceleration: 2100,
     friction: 1650,
+  },
+
+  SHADOW: {
+    recordDuration: 2.6,
+    sampleInterval: 0.025,
+    lifetime: 2.4,
+    maxEnergy: 100,
+    energyCost: 45,
+    energyRegen: 18,
+    cooldown: 1.4,
+    radius: 20,
+    hitRadiusBonus: 8,
+  },
+
+  TARGETS: {
+    radius: 22,
   },
 };

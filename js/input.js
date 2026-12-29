@@ -9,10 +9,14 @@ window.Input = (function () {
 
   function create() {
     const pressed = new Set();
+    let shadowAttackQueued = false;
 
     function handleKeyDown(event) {
       if (PREVENT_DEFAULT_CODES.has(event.code)) {
         event.preventDefault();
+      }
+      if (event.code === "KeyJ" && !event.repeat) {
+        shadowAttackQueued = true;
       }
       pressed.add(event.code);
     }
@@ -23,6 +27,15 @@ window.Input = (function () {
 
     function clear() {
       pressed.clear();
+      shadowAttackQueued = false;
+    }
+
+    function consumeShadowAttack() {
+      if (shadowAttackQueued) {
+        shadowAttackQueued = false;
+        return true;
+      }
+      return false;
     }
 
     function getMovementVector() {
@@ -49,6 +62,7 @@ window.Input = (function () {
 
     return {
       getMovementVector,
+      consumeShadowAttack,
       clear,
     };
   }
