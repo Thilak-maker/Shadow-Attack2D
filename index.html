@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadow Attack 2D</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="game-shell" id="game-shell">
+    <canvas id="game-canvas" aria-label="Shadow Attack 2D Arena"></canvas>
+
+    <!-- Main Menu Overlay -->
+    <section class="menu-overlay" id="menu-overlay" aria-label="Main Menu">
+      <div class="menu-backdrop"></div>
+      <div class="menu-panel">
+        <div class="menu-crest" aria-hidden="true"></div>
+        <p class="menu-eyebrow">Dark Fantasy Arena</p>
+        <h1 class="menu-title">Shadow<br /><span>Attack</span></h1>
+        <p class="menu-subtitle">Step into the Obsidian Sanctum. Master the shadows.</p>
+        <button class="play-button" id="play-button" type="button">
+          <span class="play-button-glow" aria-hidden="true"></span>
+          <span class="play-button-label">Play</span>
+        </button>
+        <div class="controls-hint" aria-label="Controls">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or Arrow Keys to Move</span>
+          <span class="divider">&bull;</span>
+          <span><kbd>Esc</kbd> for Menu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal In-Game HUD -->
+    <header class="hud hidden" id="hud" aria-live="polite">
+      <div class="hud-badge">
+        <span class="hud-dot"></span>
+        <span>Obsidian Sanctum</span>
+      </div>
+      <button class="hud-menu-button" id="menu-return-button" type="button" title="Return to Main Menu (Esc)">
+        Menu
+      </button>
+    </header>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/arena.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
