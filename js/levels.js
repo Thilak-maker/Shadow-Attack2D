@@ -12,6 +12,7 @@ window.Levels = (function () {
       subtitle: "Sanctum Courtyard",
       description: "Move with WASD / Arrows across a Sigil, then press J so your Shadow activates it.",
       hint: "Unlimited Shadow Energy — practice recording paths and striking all 3 Sigils.",
+      timeLimit: 90,
       spawn: { x: cx, y: cy + 120 },
       shadow: {
         strictEnergy: false,
@@ -45,6 +46,7 @@ window.Levels = (function () {
       subtitle: "Obsidian Vault",
       description: "Use your Shadow to flip both Rune Switches, unlock the Vault Gate, and strike all 3 Sigils.",
       hint: "Strict Shadow limit: 5 casts total — chain nearby switches and sigils in one path!",
+      timeLimit: 60,
       spawn: { x: cx, y: cy + 205 },
       shadow: {
         strictEnergy: true,

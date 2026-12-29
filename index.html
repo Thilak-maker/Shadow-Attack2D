@@ -17,16 +17,18 @@
         <div class="menu-crest" aria-hidden="true"></div>
         <p class="menu-eyebrow">Dark Fantasy Arena</p>
         <h1 class="menu-title">Shadow<br /><span>Attack</span></h1>
-        <p class="menu-subtitle">Step into the Obsidian Sanctum. Master the shadows.</p>
+        <p class="menu-subtitle">Record your path. Unleash your shadow. Conquer the Obsidian Sanctum.</p>
 
         <div class="level-select" role="group" aria-label="Select Level">
           <button class="level-pill active" id="select-level-1" type="button" data-level="0">
             <span class="level-pill-num">Level 1</span>
             <span class="level-pill-name">Training</span>
+            <span class="level-pill-meta">90s &bull; Free Energy</span>
           </button>
           <button class="level-pill" id="select-level-2" type="button" data-level="1">
             <span class="level-pill-num">Level 2</span>
             <span class="level-pill-name">Challenge</span>
+            <span class="level-pill-meta">60s &bull; 5 Casts</span>
           </button>
         </div>
 
@@ -36,39 +38,62 @@
         </button>
 
         <div class="controls-hint" aria-label="Controls">
-          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows to Move</span>
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows Move</span>
           <span class="divider">&bull;</span>
           <span><kbd>J</kbd> Shadow Attack</span>
           <span class="divider">&bull;</span>
-          <span><kbd>R</kbd> Restart</span>
+          <span><kbd>P</kbd> Pause</span>
           <span class="divider">&bull;</span>
-          <span><kbd>Esc</kbd> Menu</span>
+          <span><kbd>R</kbd> Restart</span>
         </div>
       </div>
     </section>
 
-    <!-- Level Complete / Victory Overlay -->
+    <!-- Pause Overlay -->
+    <section class="menu-overlay hidden" id="pause-overlay" aria-label="Game Paused">
+      <div class="menu-backdrop"></div>
+      <div class="menu-panel overlay-compact">
+        <div class="menu-crest pause-crest" aria-hidden="true"></div>
+        <p class="menu-eyebrow">Time Suspended</p>
+        <h2 class="overlay-title">Paused</h2>
+        <p class="menu-subtitle" id="pause-subtitle">Obsidian Sanctum awaits your next move.</p>
+        <div class="overlay-actions">
+          <button class="play-button" id="resume-button" type="button">
+            <span class="play-button-glow" aria-hidden="true"></span>
+            <span class="play-button-label">Resume</span>
+          </button>
+          <button class="secondary-button" id="pause-restart-button" type="button">Restart</button>
+          <button class="secondary-button" id="pause-menu-button" type="button">Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Complete Overlay (after Level 1) -->
     <section class="menu-overlay hidden" id="complete-overlay" aria-label="Level Complete">
       <div class="menu-backdrop"></div>
       <div class="menu-panel overlay-compact">
         <div class="menu-crest complete-crest" aria-hidden="true"></div>
-        <p class="menu-eyebrow" id="complete-eyebrow">Sanctum Cleared</p>
+        <p class="menu-eyebrow">Sanctum Cleared</p>
         <h2 class="overlay-title" id="complete-title">Level 1 Complete</h2>
-        <p class="menu-subtitle" id="complete-subtitle">You have mastered the Shadow Attack.</p>
+        <p class="menu-subtitle" id="complete-subtitle">Ready for the Obsidian Vault challenge?</p>
         <div class="stats-row">
           <div class="stat-box">
-            <span class="stat-label">Time</span>
-            <span class="stat-value" id="complete-time">0.0s</span>
+            <span class="stat-label">Score</span>
+            <span class="stat-value accent-gold" id="complete-score">0</span>
           </div>
           <div class="stat-box">
-            <span class="stat-label">Shadow Casts</span>
+            <span class="stat-label">Time Left</span>
+            <span class="stat-value" id="complete-time">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Casts</span>
             <span class="stat-value" id="complete-casts">0</span>
           </div>
         </div>
         <div class="overlay-actions">
           <button class="play-button" id="next-level-button" type="button">
             <span class="play-button-glow" aria-hidden="true"></span>
-            <span class="play-button-label" id="next-level-label">Next Level</span>
+            <span class="play-button-label">Next Level</span>
           </button>
           <button class="secondary-button" id="complete-replay-button" type="button">Replay</button>
           <button class="secondary-button" id="complete-menu-button" type="button">Menu</button>
@@ -76,30 +101,72 @@
       </div>
     </section>
 
-    <!-- Challenge Failed Overlay -->
-    <section class="menu-overlay hidden" id="failed-overlay" aria-label="Challenge Failed">
+    <!-- Victory Overlay (after Level 2) -->
+    <section class="menu-overlay hidden" id="victory-overlay" aria-label="Victory">
       <div class="menu-backdrop"></div>
-      <div class="menu-panel overlay-compact">
-        <div class="menu-crest failed-crest" aria-hidden="true"></div>
-        <p class="menu-eyebrow failed-eyebrow">Shadow Exhausted</p>
-        <h2 class="overlay-title">Challenge Failed</h2>
-        <p class="menu-subtitle">You ran out of Shadow casts before clearing the Obsidian Vault. Try chaining switches and sigils in one path!</p>
+      <div class="menu-panel overlay-compact victory-panel">
+        <div class="menu-crest victory-crest" aria-hidden="true"></div>
+        <p class="menu-eyebrow victory-eyebrow">All Trials Conquered</p>
+        <h2 class="overlay-title victory-title">Victory!</h2>
+        <p class="rank-badge" id="victory-rank">Shadow Master</p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">Final Score</span>
+            <span class="stat-value accent-gold" id="victory-score">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Time Left</span>
+            <span class="stat-value" id="victory-time">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Casts Left</span>
+            <span class="stat-value" id="victory-casts">0</span>
+          </div>
+        </div>
         <div class="overlay-actions">
-          <button class="play-button" id="retry-level-button" type="button">
+          <button class="play-button" id="victory-play-again-button" type="button">
             <span class="play-button-glow" aria-hidden="true"></span>
-            <span class="play-button-label">Retry Level</span>
+            <span class="play-button-label">Play Again</span>
           </button>
-          <button class="secondary-button" id="failed-menu-button" type="button">Menu</button>
+          <button class="secondary-button" id="victory-menu-button" type="button">Menu</button>
         </div>
       </div>
     </section>
 
-    <!-- Minimal In-Game HUD -->
+    <!-- Game Over Overlay (Time Expired or Shadow Exhausted) -->
+    <section class="menu-overlay hidden" id="gameover-overlay" aria-label="Game Over">
+      <div class="menu-backdrop"></div>
+      <div class="menu-panel overlay-compact">
+        <div class="menu-crest failed-crest" aria-hidden="true"></div>
+        <p class="menu-eyebrow failed-eyebrow" id="gameover-eyebrow">Trial Failed</p>
+        <h2 class="overlay-title">Game Over</h2>
+        <p class="menu-subtitle" id="gameover-reason">You ran out of time before clearing the sanctum.</p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">Score</span>
+            <span class="stat-value accent-gold" id="gameover-score">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Progress</span>
+            <span class="stat-value" id="gameover-progress">0%</span>
+          </div>
+        </div>
+        <div class="overlay-actions">
+          <button class="play-button" id="retry-level-button" type="button">
+            <span class="play-button-glow" aria-hidden="true"></span>
+            <span class="play-button-label">Restart</span>
+          </button>
+          <button class="secondary-button" id="gameover-menu-button" type="button">Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced In-Game HUD -->
     <header class="hud hidden" id="hud" aria-live="polite">
       <div class="hud-left">
         <div class="hud-badge">
           <span class="hud-dot"></span>
-          <span id="hud-level-label">Level 1 &bull; Training</span>
+          <span id="hud-level-label">Lv.1 &bull; Training</span>
         </div>
 
         <div class="hud-energy" aria-label="Shadow Energy">
@@ -119,19 +186,41 @@
         </div>
       </div>
 
+      <div class="hud-center">
+        <div class="hud-timer" id="hud-timer" aria-label="Countdown Timer">
+          <span class="hud-stat-label">Time</span>
+          <span class="hud-timer-value" id="timer-value">01:30</span>
+        </div>
+        <div class="hud-score" id="hud-score" aria-label="Score">
+          <span class="hud-stat-label">Score</span>
+          <span class="hud-score-value" id="score-value">0</span>
+        </div>
+      </div>
+
       <div class="hud-right">
-        <div class="hud-switches hidden" id="hud-switches" aria-label="Switches Activated">
-          <span class="hud-switch-icon"></span>
-          <span id="switches-counter">0 / 2</span>
+        <div class="hud-objective" aria-label="Objective Progress">
+          <div class="hud-objective-top">
+            <span class="hud-switches hidden" id="hud-switches">
+              <span class="hud-switch-icon"></span>
+              <span id="switches-counter">0/2</span>
+            </span>
+            <span class="hud-targets" id="hud-targets">
+              <span class="hud-target-gem"></span>
+              <span id="targets-counter">0/3</span>
+            </span>
+          </div>
+          <div class="hud-objective-track">
+            <div class="hud-objective-fill" id="objective-fill"></div>
+          </div>
         </div>
-        <div class="hud-targets" id="hud-targets" aria-label="Targets Activated">
-          <span class="hud-target-gem" id="hud-target-gem"></span>
-          <span id="targets-counter">0 / 3</span>
-        </div>
-        <button class="hud-menu-button" id="reset-button" type="button" title="Restart Current Level (R)">
+
+        <button class="hud-menu-button hud-icon-btn" id="pause-button" type="button" title="Pause Game (P)">
+          Pause
+        </button>
+        <button class="hud-menu-button" id="reset-button" type="button" title="Restart Level (R)">
           Restart
         </button>
-        <button class="hud-menu-button" id="menu-return-button" type="button" title="Return to Main Menu (Esc)">
+        <button class="hud-menu-button" id="menu-return-button" type="button" title="Return to Main Menu">
           Menu
         </button>
       </div>

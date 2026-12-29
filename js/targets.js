@@ -84,7 +84,12 @@ window.TargetSystem = (function () {
     }
 
     function update(dt, playerState, activeShadow, shadowSystem) {
-      let newlyActivated = 0;
+      const events = {
+        targetsActivated: 0,
+        switchesActivated: 0,
+        gateUnlocked: false,
+        points: [],
+      };
 
       // Update environmental switches (Shadow-only activation)
       for (const sw of switches) {
@@ -110,7 +115,8 @@ window.TargetSystem = (function () {
           if (dx * dx + dy * dy <= hitRadius * hitRadius) {
             sw.active = true;
             sw.pulse = 1;
-            newlyActivated += 1;
+            events.switchesActivated += 1;
+            events.points.push({ x: sw.x, y: sw.y - half - 8, amount: 200, label: "+200", color: "#f2cf83" });
 
             burstEffects.push({
               x: sw.x,
@@ -134,8 +140,10 @@ window.TargetSystem = (function () {
         const allReq = gate.requiresSwitches.every((id) => isSwitchActive(id));
         if (allReq) {
           gate.open = true;
+          events.gateUnlocked = true;
           const gx = gate.x + gate.w * 0.5;
           const gy = gate.y + gate.h * 0.5;
+          events.points.push({ x: gx, y: gy - 14, amount: 300, label: "GATE OPEN +300", color: "#f0abfc" });
           burstEffects.push({
             x: gx,
             y: gy,
@@ -182,7 +190,8 @@ window.TargetSystem = (function () {
           if (dx * dx + dy * dy <= hitDistance * hitDistance) {
             target.active = true;
             target.pulse = 1;
-            newlyActivated += 1;
+            events.targetsActivated += 1;
+            events.points.push({ x: target.x, y: target.y - target.radius - 8, amount: 250, label: "+250", color: "#e879f9" });
 
             burstEffects.push({
               x: target.x,
@@ -211,7 +220,7 @@ window.TargetSystem = (function () {
         }
       }
 
-      return newlyActivated;
+      return events;
     }
 
     function renderConduits(ctx, time) {
