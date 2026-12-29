@@ -404,6 +404,202 @@ kbd {
   box-shadow: 0 0 12px rgba(240, 171, 252, 0.95);
 }
 
+/* Level Select Pills */
+.level-select {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 22px;
+}
+
+.level-pill {
+  flex: 1;
+  max-width: 170px;
+  padding: 10px 14px;
+  border: 1px solid rgba(212, 166, 87, 0.28);
+  border-radius: 5px;
+  background: rgba(18, 13, 30, 0.72);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.level-pill:hover {
+  border-color: rgba(192, 132, 252, 0.65);
+  color: var(--text-main);
+}
+
+.level-pill.active {
+  border-color: #c084fc;
+  background: linear-gradient(180deg, rgba(88, 28, 135, 0.52) 0%, rgba(36, 18, 62, 0.8) 100%);
+  color: #f3e8ff;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+}
+
+.level-pill-num {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.level-pill-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Completion & Failed Overlays */
+.overlay-compact {
+  padding: 36px 32px 30px;
+}
+
+.overlay-title {
+  font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 0 26px rgba(168, 85, 247, 0.35);
+}
+
+.complete-crest::after {
+  background: radial-gradient(circle, #f0abfc, #9333ea);
+  box-shadow: 0 0 14px rgba(232, 121, 249, 0.8);
+}
+
+.failed-crest::after {
+  background: radial-gradient(circle, #ff7a3d, #9f1239);
+  box-shadow: 0 0 14px rgba(196, 54, 75, 0.8);
+}
+
+.failed-eyebrow {
+  color: #fb7185;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 24px;
+}
+
+.stat-box {
+  min-width: 118px;
+  padding: 10px 16px;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  border-radius: 5px;
+  background: rgba(16, 11, 28, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f3e8ff;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.secondary-button {
+  padding: 13px 22px;
+  border: 1px solid rgba(212, 166, 87, 0.38);
+  border-radius: 3px;
+  background: rgba(18, 14, 28, 0.86);
+  color: var(--text-main);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.secondary-button:hover {
+  border-color: var(--gold-bright);
+  background: rgba(54, 38, 72, 0.85);
+}
+
+/* Casts & Switches HUD Pills */
+.hud-casts,
+.hud-switches {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(14, 10, 26, 0.76);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(4px);
+}
+
+.hud-casts {
+  border: 1px solid rgba(196, 54, 75, 0.55);
+  color: #fde68a;
+}
+
+.hud-casts.low {
+  border-color: #fb7185;
+  color: #fecdd3;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.35);
+}
+
+.hud-casts-label {
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.hud-switches {
+  border: 1px solid rgba(212, 166, 87, 0.45);
+  color: #fef3c7;
+}
+
+.hud-switches.complete {
+  border-color: #f2cf83;
+  box-shadow: 0 0 14px rgba(212, 166, 87, 0.38);
+}
+
+.hud-switch-icon {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #f2cf83;
+  background: rgba(212, 166, 87, 0.25);
+}
+
+.hud-switches.complete .hud-switch-icon {
+  background: #f2cf83;
+  box-shadow: 0 0 10px rgba(242, 207, 131, 0.9);
+}
+
+.hud-casts.hidden,
+.hud-switches.hidden {
+  display: none;
+}
+
 .hud-menu-button {
   pointer-events: auto;
   padding: 7px 16px;

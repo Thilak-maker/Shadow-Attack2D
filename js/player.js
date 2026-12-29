@@ -51,12 +51,12 @@ window.Player = (function () {
       trail: [],
     };
 
-    function reset() {
-      state.x = Config.WORLD_WIDTH * 0.5;
-      state.y = Config.WORLD_HEIGHT * 0.5;
+    function reset(spawn) {
+      state.x = spawn ? spawn.x : Config.WORLD_WIDTH * 0.5;
+      state.y = spawn ? spawn.y : Config.WORLD_HEIGHT * 0.5;
       state.vx = 0;
       state.vy = 0;
-      state.facingAngle = Math.PI * 0.5;
+      state.facingAngle = -Math.PI * 0.5;
       state.walkCycle = 0;
       state.speedRatio = 0;
       state.trail = [];
@@ -101,7 +101,7 @@ window.Player = (function () {
       }
     }
 
-    function applyCollisions(arena) {
+    function applyCollisions(arena, extraColliders) {
       if (!arena) return;
 
       const { bounds, pillars } = arena;
@@ -120,6 +120,13 @@ window.Player = (function () {
       if (pillars) {
         for (const pillar of pillars) {
           resolveCircleRect(state, pillar);
+        }
+      }
+
+      // Locked environmental gates or barriers
+      if (extraColliders) {
+        for (const rect of extraColliders) {
+          resolveCircleRect(state, rect);
         }
       }
     }
@@ -146,9 +153,9 @@ window.Player = (function () {
       }
     }
 
-    function update(dt, move, arena) {
+    function update(dt, move, arena, extraColliders) {
       applyMovement(dt, move);
-      applyCollisions(arena);
+      applyCollisions(arena, extraColliders);
       updateTrail(dt);
     }
 

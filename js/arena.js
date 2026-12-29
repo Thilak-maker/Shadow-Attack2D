@@ -66,10 +66,21 @@ window.Arena = (function () {
       bottom: Config.WORLD_HEIGHT - Config.WALL_THICKNESS,
     };
 
-    const pillars = createPillars();
+    let pillars = createPillars();
+    let floorHints = [];
     const torches = createTorches();
     const embers = createEmbers(34);
     const cracks = createCracks();
+
+    function setLayout(level) {
+      if (!level) {
+        pillars = createPillars();
+        floorHints = [];
+        return;
+      }
+      pillars = Array.isArray(level.pillars) ? level.pillars.map((p) => ({ ...p })) : [];
+      floorHints = Array.isArray(level.floorHints) ? level.floorHints : [];
+    }
 
     function update(dt) {
       for (const e of embers) {
@@ -344,9 +355,24 @@ window.Arena = (function () {
       ctx.fillRect(0, 0, Config.WORLD_WIDTH, Config.WORLD_HEIGHT);
     }
 
+    function drawFloorHints(ctx, time) {
+      if (!floorHints.length) return;
+      const pulse = 0.62 + Math.sin(time * 2.2) * 0.16;
+      ctx.save();
+      ctx.font = '600 13px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = `rgba(216, 180, 254, ${pulse})`;
+      for (const hint of floorHints) {
+        ctx.fillText(hint.text, hint.x, hint.y);
+      }
+      ctx.restore();
+    }
+
     function renderFloor(ctx, time) {
       drawFloorTiles(ctx);
       drawRuneCircle(ctx, time);
+      drawFloorHints(ctx, time);
       drawWalls(ctx);
     }
 
@@ -359,7 +385,10 @@ window.Arena = (function () {
 
     return {
       bounds,
-      pillars,
+      get pillars() {
+        return pillars;
+      },
+      setLayout,
       update,
       renderFloor,
       renderForeground,

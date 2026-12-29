@@ -13,10 +13,11 @@ window.ShadowSystem = (function () {
   }
 
   function create() {
-    const cfg = Config.SHADOW;
+    let cfg = { ...Config.SHADOW, strictEnergy: true, maxCasts: null };
 
     let energy = cfg.maxEnergy;
     let cooldown = 0;
+    let castsUsed = 0;
     let recordClock = 0;
     let lastSampleTime = -Infinity;
 
@@ -29,6 +30,16 @@ window.ShadowSystem = (function () {
     // Visual effects: purple bursts and spectral wisps
     let particles = [];
     let shockwaves = [];
+
+    function configure(overrides) {
+      cfg = {
+        ...Config.SHADOW,
+        strictEnergy: true,
+        maxCasts: null,
+        ...(overrides || {}),
+      };
+      reset();
+    }
 
     function spawnBurst(x, y, count, speedMin, speedMax, color, life) {
       for (let i = 0; i < count; i += 1) {
@@ -62,6 +73,7 @@ window.ShadowSystem = (function () {
     function reset() {
       energy = cfg.maxEnergy;
       cooldown = 0;
+      castsUsed = 0;
       recordClock = 0;
       lastSampleTime = -Infinity;
       recordedPath = [];
@@ -97,8 +109,17 @@ window.ShadowSystem = (function () {
       return Math.hypot(last.x - first.x, last.y - first.y) >= 4 || recordedPath.length >= 4;
     }
 
+    function hasCastsRemaining() {
+      return cfg.maxCasts === null || castsUsed < cfg.maxCasts;
+    }
+
     function canActivate() {
-      return cooldown <= 0 && energy >= cfg.energyCost && hasMeaningfulPath();
+      return (
+        cooldown <= 0 &&
+        energy >= cfg.energyCost &&
+        hasCastsRemaining() &&
+        hasMeaningfulPath()
+      );
     }
 
     function activate() {
@@ -119,6 +140,7 @@ window.ShadowSystem = (function () {
 
       energy = Math.max(0, energy - cfg.energyCost);
       cooldown = cfg.cooldown;
+      castsUsed += 1;
 
       activeShadow = {
         path: snapshot,
@@ -450,6 +472,10 @@ window.ShadowSystem = (function () {
       return activeShadow;
     }
 
+    function isExhausted() {
+      return cfg.maxCasts !== null && castsUsed >= cfg.maxCasts && !activeShadow;
+    }
+
     function getHudState() {
       return {
         energy,
@@ -457,6 +483,11 @@ window.ShadowSystem = (function () {
         energyCost: cfg.energyCost,
         cooldown,
         maxCooldown: cfg.cooldown,
+        strictEnergy: Boolean(cfg.strictEnergy),
+        castsUsed,
+        maxCasts: cfg.maxCasts,
+        castsRemaining: cfg.maxCasts === null ? null : Math.max(0, cfg.maxCasts - castsUsed),
+        exhausted: isExhausted(),
         active: Boolean(activeShadow),
         lifetimeRatio: activeShadow
           ? Math.max(0, (activeShadow.lifetime - activeShadow.elapsed) / activeShadow.lifetime)
@@ -467,6 +498,7 @@ window.ShadowSystem = (function () {
     }
 
     return {
+      configure,
       reset,
       activate,
       update,
@@ -475,12 +507,14 @@ window.ShadowSystem = (function () {
       renderEffects,
       getActiveShadow,
       getHudState,
+      isExhausted,
       spawnShockwave,
       spawnBurst,
       // Exposed for deterministic testing
       _getRecordedPath: () => recordedPath,
       _getEnergy: () => energy,
       _getCooldown: () => cooldown,
+      _getCastsUsed: () => castsUsed,
     };
   }
 
